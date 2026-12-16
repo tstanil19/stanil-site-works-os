@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recruitment outreach · Stanil Site Works</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#192e30;font:16px/1.5 system-ui,sans-serif}
+header{background:#142e31;color:white}
+main,header div{max-width:1080px;margin:auto;padding:24px 5%}
+header div{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:1.5px}
+i{width:34px;height:24px;transform:skew(-20deg);background:repeating-linear-gradient(90deg,#ffae50 0 8px,transparent 8px 12px)}
+h1{font-size:clamp(32px,5vw,52px);letter-spacing:-.05em;margin:20px 0 0;line-height:1.1}
+p{margin:10px 0 24px;color:#536363}
+article{display:grid;grid-template-columns:1fr 1.15fr;background:white;border:1px solid #d6dbd6;border-radius:14px;overflow:hidden}
+section{padding:clamp(20px,3vw,36px);min-width:0}
+section+section{background:#e7ede9;display:flex;flex-direction:column}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin:0 0 24px}
+label{display:block;font-weight:650;font-size:14px;margin-top:16px}
+select,input[type=url]{display:block;width:100%;margin-top:6px;border:1px solid #acbbb7;border-radius:6px;background:white;color:inherit;padding:12px;font:inherit;font-size:16px;font-weight:400}
+input[type=checkbox]{accent-color:#145750;margin:0 6px 0 0}
+small,footer{display:block;font-size:14px;color:#506161;margin-top:10px}
+#draft{background:white;border-top:4px solid #ec9335;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;border-radius:6px;user-select:all}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}
+button{background:#164a46;color:white;border:none;border-radius:6px;font:inherit;font-weight:650;padding:12px 18px;cursor:pointer}
+button:disabled{background:#cad5d1;color:#546360;cursor:default}
+a{color:#124c48;font-weight:600}
+footer{margin:24px 0}
+@media(max-width:740px){article{grid-template-columns:1fr}}
+</style>
+<header><div><i aria-hidden="true"></i> STANIL SITE WORKS</div></header>
+<main>
+<h1>Recruitment outreach</h1>
+<p>Choose who you want to reach and preview the invitation before you share it.</p>
+<article>
+<section>
+<h2>01 &nbsp; Invitation details</h2>
+<label>Audience
+<select id="audience">
+<option value="employee">Job seekers</option>
+<option value="subcontractor">Subcontractors</option>
+</select></label>
+<label>Public signup page
+<input id="page" type="url" placeholder="https://" autocomplete="off" spellcheck="false" aria-describedby="hint"></label>
+<small id="hint"></small>
+<label>Channel
+<select id="channel">
+<option value="social">Social post</option>
+<option value="referral">Crew referral</option>
+<option value="sms">Text message</option>
+<option value="email">Email</option>
+<option value="followup">Follow-up</option>
+</select></label>
+<label><input type="checkbox" id="tags">Add campaign tags to the link</label>
+<small>Use only if the signup page accepts UTM parameters.</small>
+</section>
+<section>
+<h2>02 &nbsp; Message preview</h2>
+<div id="draft"></div>
+<nav><button id="copy" disabled>Copy message</button>
+<a id="check" target="_blank" rel="noopener noreferrer" hidden>Check signup page ↗</a></nav>
+<small id="status" role="status"></small>
+</section>
+</article>
+<footer>For internal use. Check the destination and get approval before sharing. Contact people directly only with permission. This tool sends no messages and saves no applicant information.</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const audience = byId('audience'), page = byId('page'), channel = byId('channel');
+const tags = byId('tags'), draft = byId('draft'), copy = byId('copy');
+const check = byId('check'), statusLine = byId('status');
+const pages = {employee: '', subcontractor: ''};
+
+function signupLink() {
+  const raw = page.value.trim();
+  if (!/^https:\/\//i.test(raw) || /[\s\\]/.test(raw)) return '';
+  let url;
+  try { url = new URL(raw); } catch { return ''; }
+  if (url.username || url.password) return '';
+  if (!tags.checked) return raw;
+  url.searchParams.set('utm_source', 'stanil');
+  url.searchParams.set('utm_medium', channel.value);
+  url.searchParams.set('utm_campaign', 'recruitment_' + audience.value);
+  return url.href;
+}
+
+function render() {
+  const link = signupLink();
+  const job = audience.value === 'employee';
+  const interest = job ? 'joining the Stanil Site Works crew' : 'subcontracting with Stanil Site Works';
+  const subject = job ? 'Working at Stanil Site Works' : 'Subcontractor signup with Stanil Site Works';
+  const invitation = job ? 'Looking for site work?' : 'Run a crew that takes on site work?';
+  const messages = {
+    social: invitation + ' If you’re interested in ' + interest + ', sign up below. Please keep personal details out of the comments.',
+    referral: 'Know someone interested in ' + interest + '? Please pass this link along so they can sign up directly.',
+    sms: 'Hi from Stanil Site Works! ' + (job ? 'Interested in joining our crew?' : 'Interested in subcontracting with us?') + ' Sign up here. Reply STOP to opt out.',
+    email: 'Subject: ' + subject + '\n\nHello,\n\nIf you’re interested in ' + interest + ', please use the link below to register your interest. You can enter your details directly on the signup page.',
+    followup: 'Hi, here’s the signup link you requested for ' + interest + '. If you’ve already signed up, no further action is needed.'
+  };
+  draft.textContent = messages[channel.value] + '\n\n' + (link || '[Add the public signup link]');
+  copy.disabled = !link;
+  check.hidden = !link;
+  if (link) check.href = link;
+  else check.removeAttribute('href');
+  byId('hint').textContent = link ? 'Destination • ' + new URL(link).host :
+    page.value ? 'Enter a valid HTTPS link without login details.' :
+    'Use the approved ' + (job ? 'job seeker' : 'subcontractor') + ' link. It clears when you reload.';
+  statusLine.textContent = '';
+}
+
+audience.onchange = () => {
+  page.value = pages[audience.value];
+  render();
+};
+page.oninput = () => {
+  pages[audience.value] = page.value;
+  render();
+};
+channel.onchange = tags.onchange = render;
+copy.onclick = async () => {
+  const message = draft.textContent;
+  try {
+    await navigator.clipboard.writeText(message);
+    if (message === draft.textContent) statusLine.textContent = 'Copied. Nothing was sent.';
+  } catch {
+    statusLine.textContent = 'Select the preview and copy it manually.';
+  }
+};
+render();
+</script>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stanil Site Works · 2027 operating plan</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f4ef;color:#173335;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#142e31;color:white}
+main,header div{width:min(1200px,94%);margin:auto;padding:20px 0}
+header div,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header b{letter-spacing:.12em;margin-right:auto}
+header b:before{content:"///";color:#ffad49;margin-right:12px;font-weight:1000}
+a{color:#ffcd91}
+button,input,select{font:inherit;color:inherit;border:1px solid #b7c7c4;border-radius:6px;background:white;padding:8px}
+button{cursor:pointer;font-weight:650;padding:8px 15px}
+button:first-child{background:#175149;color:white}
+button:disabled{opacity:.5}
+h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;line-height:1.15;margin:12px auto 12px 0}
+h2{margin:0 0 10px;font-size:20px}
+p{color:#496063;margin:8px 0 16px}
+section,details,.card{padding:20px;background:white;border:1px solid #dae2dd;border-radius:12px;margin-bottom:16px}
+#cards,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px}
+.card:first-child{background:#143d3c;color:white}
+strong{display:block;font-size:28px;letter-spacing:-.04em;margin:6px 0}
+small{font-size:13px}
+#state{background:#ffebca;display:inline-block;padding:5px 10px;border-radius:5px;margin:6px 0 14px;font-weight:650}
+summary{font-weight:bold;cursor:pointer}
+.grid{margin-top:12px}
+label{font-weight:600;font-size:14px}
+.grid input,.grid select{display:block;width:100%;margin-top:5px}
+.scroll{overflow:auto}
+table{border-collapse:collapse;font-size:14px;text-align:right;white-space:nowrap;width:100%}
+td,th{padding:7px;border-bottom:1px solid #e2eae6}
+th{background:#eef3ef}
+tr>*:first-child{position:sticky;left:0;background:#eef3ef;text-align:left}
+td input{width:88px;text-align:right;padding:6px}
+input:invalid,.warn{background:#ffecdd;color:#863709}
+#chart{display:grid;grid-template-columns:repeat(12,1fr);gap:1%;margin-top:14px}
+.stack{height:142px;display:flex;flex-direction:column-reverse;align-items:center;background:#f6f7f4;position:relative}
+.stack i{width:62%;background:#246961}
+.stack .possible{background:#89bdb1}
+.stack .actual{background:#18344b}
+.stack span{position:absolute;border-top:2px dashed #c96a10;width:100%}
+.month{text-align:center;font-size:12px}
+#actions{padding-left:18px}
+li{margin:8px 0}
+@media(max-width:650px){#cards{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}.card{padding:10px;margin:0}strong{font-size:20px}.month{font-size:10px}section,details{padding:12px}}
+@media print{nav,header a,button{display:none}.scroll{overflow:visible}table{font-size:10px}td input{width:58px;padding:0}body{zoom:.77;print-color-adjust:exact}}
+</style>
+<header><div><b>STANIL SITE WORKS</b>2027 &nbsp; / &nbsp; Operations <a href="outreach.html">Recruitment outreach ↗</a></div></header>
+<main>
+<div class="row"><h1>Operating plan</h1>
+<nav><button id="save">Export plan</button><button id="load">Import plan</button><input hidden type="file" id="file" accept=".json"><button id="clear">Clear monthly data</button><button id="print">Print</button></nav></div>
+<div id="state"></div>
+<p>2027 goal • $30M in written awards plus other sales across Stanil and its partners. All other figures are examples. Replace all example values before making decisions. Export to keep changes. Nothing is sent or saved automatically.</p>
+<form id="inputs">
+<details open><summary>Planning assumptions</summary><div class="grid" id="settings"></div></details>
+<div id="error" role="alert"></div>
+<div id="results">
+<div id="cards"></div>
+<section><h2>Monthly awards and sales</h2>
+<small>◼ Recorded sales &nbsp; <b style="color:#246961">◼ Written awards</b> &nbsp; <b style="color:#497e75">◼ Weighted pipeline</b> &nbsp; <b style="color:#ac5300">– – Average goal</b></small>
+<div id="chart"></div><p id="pace"></p></section>
+<section><h2>Weekly decisions</h2><ul id="actions"></ul></section>
+</div>
+<section><h2>Sales register · $ thousands</h2>
+<p>Enter written awards by award date and other confirmed sales by sale date. Assign each deal to one source. Exclude internal transfers, invoices against counted awards and duplicate partner credit. Use only the attributable share of joint deals.</p>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Written awards</th><th>Other sales</th><th>Open proposals</th><th>Recorded</th><th>Weighted outlook</th></tr></thead><tbody id="sources"></tbody></table></div>
+<p>Source totals update from the monthly entries below. Enter open proposals in the expected decision month. Move overdue bids forward or remove lost bids before closing a month.</p>
+<div class="scroll"><table><thead><tr><th>Month</th><th colspan="3">Site Works</th><th colspan="3">Fuel Solutions</th><th colspan="3">Other partners</th></tr>
+<tr><th></th><th>Awards</th><th>Sales</th><th>Open</th><th>Awards</th><th>Sales</th><th>Open</th><th>Awards</th><th>Sales</th><th>Open</th></tr></thead><tbody id="sales"></tbody></table></div></section>
+<section><h2>Operations and cash · $ thousands</h2>
+<p>Use only Stanil Site Works figures here. Enter earned revenue for closed months and scheduled revenue for future months, including prior-year backlog. Use direct costs for the same work. Include all cash disbursements in cash out.</p>
+<div class="scroll"><table><thead><tr><th>Month</th><th>Revenue</th><th>Direct cost</th><th>Crews</th><th>Receipts</th><th>Cash out</th><th>Capacity</th><th>Gross margin</th><th>End cash</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Orange cells flag capacity, margin or cash concerns. Future revenue needs a separate delivery schedule. A contract may span years.</p></section>
+</form>
+<details><summary>How to use the forecast</summary>
+<p>Allocate each project only to months when work is expected to earn revenue. On written award, remove its open proposal before recording the award. Count mutually exclusive offers once. Reconcile each closed month to accounting before advancing the close date.</p>
+<p>Bid win rate is by dollar value and applies across all sources. Sales entries are cumulative for the year only when summed across months. Enter each sale once. New bids needed = remaining gap after weighted bids divided by win rate. Staffing uses the peak monthly crew deficit and assumes recruits remain available. Signups use the conversion rate from completed applications to productive starts. Allow for hiring lead time, qualifications, safety clearance, equipment and supervision before committing crews.</p>
+<p>Gross margin excludes overhead. A dash means margin is undefined because revenue is zero. Cash uses actual or forecast receipts net of withheld retainage and all disbursements, including payroll and overhead. Reforecast cash separately when testing additional work. Monthly totals can hide weekly cash shortages.</p>
+</details>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const fields = [
+ ['target','Awards + sales goal ($000)',30000,1,1000000],
+ ['win','Bid win rate (%)',25,0,100],
+ ['output','Site Works $000 per crew',250,0.01,100000],
+ ['size','People per crew',5,1,1000],
+ ['conversion','Signup to start (%)',10,0,100],
+ ['floor','Gross margin floor (%)',20,0,100],
+ ['opening','Opening cash ($000)',500,-1000000,1000000],
+ ['reserve','Minimum cash ($000)',250,0,1000000]
+];
+const columns=['Revenue','Direct cost','Crews','Receipts','Cash out'];
+const example=[2250,1800,8,2100,2150];
+const controls=[];
+function number(id,label,value,min,max,step='0.01'){
+  controls.push(id);
+  return '<input required type="number" aria-label="'+label+'" id="'+id+'" value="'+value+'" min="'+min+'" max="'+max+'" step="'+step+'">';
+}
+$('settings').innerHTML=fields.map(([id,label,value,min,max])=>
+  '<label>'+label+number(id,label,value,min,max,id==='size'?1:0.01)+'</label>').join('')+
+  '<label>Closed through<select id="closed"><option value="0">No months closed</option>'+
+  months.map((name,i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('')+'</select></label>';
+controls.push('closed');
+$('rows').innerHTML=months.map((month,i)=>'<tr><th>'+month+'</th>'+
+  columns.map((name,j)=>'<td>'+number('m'+i+'_'+j,month+' '+name,example[j],0,1000000,j===2?1:0.01)+'</td>').join('')+
+  '<td></td><td></td><td></td></tr>').join('');
+
+const names=['Stanil Site Works','Stanil Fuel Solutions','Other partners'];
+const salesExample=[1200,100,2000,200,300,500,100,100,500];
+$('sales').innerHTML=months.map((month,i)=>'<tr><th>'+month+'</th>'+
+  salesExample.map((v,j)=>'<td>'+number('s'+i+'_'+j,month+' '+names[Math.floor(j/3)]+' '+['awards','sales','open'][j%3],v,0,1000000)+'</td>').join('')+'</tr>').join('');
+
+function forecast(p){
+  const sources=names.map(name=>({name,awards:0,sales:0,open:0}));
+  let cash=p.opening,earned=0,scheduled=0,stale=0;
+  const rows=months.map((name,i)=>{
+    const closed=i<p.closed;
+    let awards=0,sales=0,open=0;
+    sources.forEach((source,k)=>{
+      const [a,s,b]=[0,1,2].map(j=>p['s'+i+'_'+(3*k+j)]);
+      source.awards+=a; awards+=a;
+      source.sales+=s; sales+=s;
+      if(closed) stale+=b;
+      else {source.open+=b; open+=b;}
+    });
+    const [revenue,direct,crews,receipts,out]=columns.map((_,j)=>p['m'+i+'_'+j]);
+    if(closed) earned+=revenue;
+    else scheduled+=revenue;
+    cash+=receipts-out;
+    const capacity=crews*p.output;
+    const margin=revenue?100*(revenue-direct)/revenue:null;
+    return {name,closed,awards,sales,weighted:open*p.win/100,cash,capacity,margin,
+      low:margin===null?direct>0:margin<p.floor-1e-8,
+      short:Math.max(0,Math.ceil(revenue/p.output-1e-9)-crews)};
+  });
+  const recorded=sources.reduce((n,s)=>n+s.awards+s.sales,0);
+  const open=sources.reduce((n,s)=>n+s.open,0);
+  const total=recorded+open*p.win/100;
+  const remaining=Math.max(0,p.target-recorded);
+  const gap=Math.max(0,p.target-total);
+  const peak=Math.max(0,...rows.filter(r=>!r.closed).map(r=>r.short));
+  const hires=peak*p.size;
+  return {rows,sources,recorded,open,total,remaining,gap,earned,scheduled,stale,peak,hires,
+    signups:p.conversion?Math.ceil(hires*100/p.conversion-1e-9):null,
+    extra:p.win?gap*100/p.win:null};
+}
+const fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const money=n=>'$'+fmt(n*1000);
+$('clear').onclick=()=>{
+  if(!confirm('Zero all monthly figures? Export first to keep them. Planning assumptions will remain.'))return;
+  controls.filter(id=>/^[ms]\d+_/.test(id)).forEach(id=>$(id).value=0);
+  $('closed').value=0;
+  $('state').textContent='Monthly data cleared · Review assumptions and enter all months';
+  render();
+};
+const read=()=>Object.fromEntries(controls.map(id=>[id,Number($(id).value)]));
+function render(){
+  const valid=$('inputs').checkValidity();
+  $('error').textContent=valid?'':'Complete all fields within their allowed ranges. Calculations are paused.';
+  $('save').disabled=$('print').disabled=!valid;
+  $('results').hidden=!valid;
+  $('sources').innerHTML='';
+  for(const row of $('rows').rows) for(const cell of [...row.cells].slice(6)){
+    cell.textContent=''; cell.className='';
+  }
+  if(!valid) return;
+  const p=read(), f=forecast(p);
+  const card=(title,value,note)=>'<div class="card">'+title+'<strong>'+value+'</strong><small>'+note+'</small></div>';
+  $('cards').innerHTML=card('Recorded awards + sales',money(f.recorded),fmt(f.recorded*100/p.target)+'% of '+money(p.target))+
+    card('Still to secure',money(f.remaining),'Before open proposals')+
+    card('Weighted outlook',money(f.total),money(f.open)+' open at '+p.win+'%')+
+    card('Site Works earned',money(f.earned),money(f.scheduled)+' scheduled');
+  const max=Math.max(p.target/12,...f.rows.map(r=>r.awards+r.sales+r.weighted));
+  const bar=(n,cls)=>'<i class="'+cls+'" style="height:'+100*n/max+'%"></i>';
+  $('chart').innerHTML=f.rows.map(r=>'<div class="month" title="'+money(r.sales+r.awards)+' recorded, '+money(r.weighted)+' weighted"><div class="stack">'+
+    bar(r.sales,'actual')+bar(r.awards,'')+bar(r.weighted,'possible')+
+    '<span style="bottom:'+100*p.target/12/max+'%"></span></div>'+r.name+'</div>').join('');
+  $('pace').textContent=money(p.target/12)+' average monthly goal. '+(p.closed===12?'Year closed.':
+    money(f.remaining/(12-p.closed))+' per remaining month to reach the goal.');
+  $('sources').innerHTML=f.sources.map(s=>'<tr><th>'+s.name+'</th>'+
+    [s.awards,s.sales,s.open,s.awards+s.sales,s.awards+s.sales+s.open*p.win/100].map(n=>'<td>'+fmt(n)+'</td>').join('')+'</tr>').join('');
+  f.rows.forEach((r,i)=>{
+    const cells=$('rows').rows[i].cells;
+    [fmt(r.capacity),r.margin===null?'—':fmt(r.margin)+'%',fmt(r.cash)].forEach((v,j)=>{
+      cells[6+j].textContent=v;
+      cells[6+j].className=[r.short,r.low,r.cash<p.reserve][j]?'warn':'';
+    });
+  });
+  const notes=[];
+  if(f.stale) notes.push('Sales • Resolve '+money(f.stale)+' of open proposals in closed months. These are excluded.');
+  if(p.closed===12) notes.push('Finance • Final shortfall '+money(f.remaining)+'. Reconcile the year to the award register.');
+  else if(f.gap>0.000001) notes.push('Sales • Weighted gap '+money(f.gap)+'. '+(p.win?'Source another '+money(f.extra)+' in eligible proposals at the assumed win rate.':'A zero win rate cannot close this gap.'));
+  else notes.push(f.remaining?'Sales • Weighted pipeline covers the goal. Confirm awards before counting them.':'Sales • Recorded awards and other sales meet the goal.');
+  if(f.peak){
+    const first=f.rows.find(r=>!r.closed&&r.short), peak=f.rows.find(r=>!r.closed&&r.short===f.peak);
+    notes.push('Operations • First shortage in '+first.name+' ('+first.short+' crews). Peak shortage of '+f.peak+' crews in '+peak.name+'. If filled by hiring, plan for '+f.hires+' starts. '+(p.conversion?'Target '+f.signups+' completed job signups.':'Set a positive signup conversion rate to estimate applications.'));
+  } else notes.push('Operations • No future crew shortfall in the entered Site Works schedule.');
+  const low=f.rows.filter(r=>r.low);
+  if(low.length) notes.push('Estimating • Review direct costs and margin in '+low.map(r=>r.name).join(', ')+'.');
+  const min=Math.min(p.opening,...f.rows.map(r=>r.cash));
+  const first=p.opening<p.reserve?'opening balance':f.rows.find(r=>r.cash<p.reserve)?.name;
+  notes.push(first?'Finance • Cash below reserve at '+first+'. Largest reserve shortfall '+money(p.reserve-min)+'. Review collections and payment timing.':'Finance • Monthly cash stays at or above reserve.');
+  $('actions').innerHTML=notes.map(n=>'<li>'+n+'</li>').join('');
+}
+$('inputs').oninput=()=>{$('state').textContent='Working scenario · Check for remaining example values';render();};
+$('inputs').onsubmit=e=>e.preventDefault();
+$('print').onclick=()=>window.print();
+$('save').onclick=()=>{
+  const blob=new Blob([JSON.stringify({version:1,values:read()},null,2)],{type:'application/json'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download='stanil-2027.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if(!file)return;
+  try{
+    if(file.size>100000)throw Error();
+    const {version,values}=JSON.parse(await file.text());
+    if(version!==1)throw Error();
+    for(const id of controls){
+      const field=$(id).cloneNode(true);
+      field.value=String(values[id]);
+      if(!Number.isFinite(values[id])||field.value===''||!field.checkValidity())throw Error();
+    }
+    if(!confirm('Replace the current scenario with this plan? Unsaved edits will be lost.'))return;
+    controls.forEach(id=>$(id).value=values[id]);
+    $('state').textContent='Imported scenario · Verify figures before use';
+    render();
+  }catch{alert('Invalid 2027 plan. Your current entries are unchanged.');}
+  finally{$('file').value='';}
+};
+$('state').textContent='Illustrative scenario · Sample data';
+render();
+</script>
+</html>
